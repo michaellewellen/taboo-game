@@ -1,8 +1,9 @@
 const { Pool } = require('pg');
 const fs = require('fs');
+require('dotenv').config();
 
 const pool = new Pool({
-    connectionString: 'postgresql://postgres:GMqrZYroHjITZIjhnyXEcjinDFsbAayd@caboose.proxy.rlwy.net:59072/railway'
+    connectionString: process.env.DATABASE_URL
 });
 
 async function loadCards(filename = 'cards.json'){
